@@ -13,10 +13,6 @@ A medallion-architecture (Bronze → Silver → Gold) data warehouse for a bike
 retailer, built on Databricks Free Edition and deployed with Databricks
 Asset Bundles + GitHub Actions.
 
-This is a Databricks/Delta port of an earlier MySQL version of the same
-project (same source data, same cleaning rules, same snowflake schema) —
-built to show the same data modeling work running on a modern lakehouse
-stack with CI/CD, rather than a hand-run SQL script.
 
 ## Architecture
 
@@ -66,9 +62,7 @@ Being upfront about this, since it matters for a portfolio piece:
 - **The SQL transformation logic (Silver and Gold)** was validated locally
   with PySpark against the real 6 source CSVs before being ported here —
   row counts, deduplication behavior, cleaned values, surrogate key
-  uniqueness, and referential integrity all matched the previously-tested
-  MySQL version exactly (down to identical revenue figures in sample
-  queries). The `raise_error()` data-quality gate in `04_validate.sql` was
+  uniqueness, and referential integrity. The `raise_error()` data-quality gate in `04_validate.sql` was
   also tested directly, in both the pass case and a deliberately-injected
   failure case.
 - **Bronze ingestion (`read_files()` from a Volume) and the Databricks
